@@ -1,0 +1,137 @@
+{
+  "mapId": "bermuda",
+  "tournamentId": "rookie_cup",
+  "enemyDifficulty": 52,
+  "randomSeed": 1001,
+  "randomVariance": 0.05,
+  "opponentStyle": "VeteranBalanced",
+  "tactic": "Stable",
+  "lootPreference": "Balanced",
+  "midMatchDecision": "HoldEdge",
+  "players": [
+    {
+      "playerId": "P001",
+      "displayName": "Ryan",
+      "rarity": "Rare",
+      "preferredRole": "Assault",
+      "trainingFocus": "Shooting",
+      "learningAbility": "A",
+      "styleTag": "Entry core",
+      "awareness": 60,
+      "reaction": 78,
+      "communication": 55,
+      "pressureResistance": 64,
+      "brMastery": 45,
+      "mapMastery": 55,
+      "shooting": 70,
+      "matchExperience": 38,
+      "staminaBase": 62,
+      "teamChemistry": 58,
+      "morale": 65,
+      "currentStamina": 85,
+      "mindset": 60,
+      "primaryRoleMastery": 70,
+      "weaponMasteries": [
+        { "key": "Smg", "value": 72 }
+      ],
+      "tacticUnderstanding": [
+        { "key": "Aggressive", "value": 55 },
+        { "key": "Stable", "value": 62 },
+        { "key": "Balanced", "value": 58 }
+      ]
+    },
+    {
+      "playerId": "P002",
+      "displayName": "Luca",
+      "rarity": "Rare",
+      "preferredRole": "Sniper",
+      "trainingFocus": "Shooting",
+      "learningAbility": "B",
+      "styleTag": "Long-range pressure",
+      "awareness": 60,
+      "reaction": 62,
+      "communication": 55,
+      "pressureResistance": 64,
+      "brMastery": 45,
+      "mapMastery": 55,
+      "shooting": 70,
+      "matchExperience": 38,
+      "staminaBase": 62,
+      "teamChemistry": 58,
+      "morale": 65,
+      "currentStamina": 85,
+      "mindset": 60,
+      "primaryRoleMastery": 62,
+      "weaponMasteries": [
+        { "key": "Sniper", "value": 68 }
+      ],
+      "tacticUnderstanding": [
+        { "key": "Aggressive", "value": 55 },
+        { "key": "Stable", "value": 62 },
+        { "key": "Balanced", "value": 58 }
+      ]
+    },
+    {
+      "playerId": "P003",
+      "displayName": "Mina",
+      "rarity": "Rare",
+      "preferredRole": "Commander",
+      "trainingFocus": "Shooting",
+      "learningAbility": "A",
+      "styleTag": "Calm shot caller",
+      "awareness": 60,
+      "reaction": 62,
+      "communication": 72,
+      "pressureResistance": 64,
+      "brMastery": 45,
+      "mapMastery": 55,
+      "shooting": 58,
+      "matchExperience": 38,
+      "staminaBase": 62,
+      "teamChemistry": 58,
+      "morale": 65,
+      "currentStamina": 85,
+      "mindset": 60,
+      "primaryRoleMastery": 58,
+      "weaponMasteries": [
+        { "key": "Ar", "value": 60 }
+      ],
+      "tacticUnderstanding": [
+        { "key": "Aggressive", "value": 55 },
+        { "key": "Stable", "value": 62 },
+        { "key": "Balanced", "value": 58 }
+      ]
+    },
+    {
+      "playerId": "P004",
+      "displayName": "Diego",
+      "rarity": "Rare",
+      "preferredRole": "Support",
+      "trainingFocus": "Shooting",
+      "learningAbility": "B",
+      "styleTag": "Team stabilizer",
+      "awareness": 60,
+      "reaction": 62,
+      "communication": 72,
+      "pressureResistance": 64,
+      "brMastery": 45,
+      "mapMastery": 55,
+      "shooting": 58,
+      "matchExperience": 38,
+      "staminaBase": 62,
+      "teamChemistry": 58,
+      "morale": 65,
+      "currentStamina": 85,
+      "mindset": 60,
+      "primaryRoleMastery": 54,
+      "weaponMasteries": [
+        { "key": "Lmg", "value": 56 }
+      ],
+      "tacticUnderstanding": [
+        { "key": "Aggressive", "value": 55 },
+        { "key": "Stable", "value": 62 },
+        { "key": "Balanced", "value": 58 }
+      ]
+    }
+  ]
+}

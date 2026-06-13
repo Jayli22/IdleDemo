@@ -1,0 +1,47 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Unity generated files
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+
+# Unity crash and memory captures
+MemoryCaptures/
+Recordings/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.vscode/
+.idea/
+
+# Local tool/dependency caches
+.codex_ppt_deps/
+node_modules/
+__pycache__/
+*.pyc
+
+# Local repair/run logs
+*.log
+
+# Browser profiles and caches captured during UI mockup work
+Docs/ui_mockups/screens/chrome-profile*/

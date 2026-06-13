@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分享卡 UI 设计稿</title>
+  <style>
+    :root {
+      --page: #070a0e;
+      --ink: #f4f8fb;
+      --muted: #a8bac5;
+      --gold: #ffd35d;
+      --cyan: #49d8ff;
+      --green: #64f0a7;
+      --pink: #ff72c3;
+      --red: #ff6a5d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(70, 185, 255, .16), transparent 28%),
+        radial-gradient(circle at 88% 8%, rgba(255, 186, 62, .13), transparent 26%),
+        linear-gradient(180deg, #090e14 0%, #05070a 100%);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    }
+
+    .sheet {
+      width: 1480px;
+      margin: 0 auto;
+      padding: 28px 34px 42px;
+    }
+
+    .sheet-header {
+      display: grid;
+      grid-template-columns: 1fr 520px;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+
+    .sheet-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .principles div {
+      border: 1px solid rgba(116, 200, 240, .20);
+      background: rgba(18, 34, 46, .64);
+      padding: 10px 12px;
+      min-height: 52px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #dce8ed;
+    }
+
+    .principles b {
+      display: block;
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid rgba(120, 204, 244, .20);
+      background: rgba(6, 13, 18, .58);
+      padding: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .34);
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .panel h2 span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      overflow: hidden;
+      background-image: var(--bg);
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+      border: 1px solid rgba(255, 255, 255, .13);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .50)),
+        radial-gradient(circle at var(--glow-x, 72%) var(--glow-y, 18%), var(--glow), transparent 32%);
+      z-index: -1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid var(--line);
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, .40),
+        0 0 24px rgba(0, 0, 0, .28);
+      pointer-events: none;
+    }
+
+    .top {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      background: rgba(5, 12, 18, .72);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      color: #dce8ed;
+      font-size: 12px;
+      font-weight: 800;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    .title-block {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+    }
+
+    .kicker {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 34px;
+      line-height: .98;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, .74);
+      letter-spacing: 0;
+    }
+
+    .copy {
+      margin-top: 8px;
+      color: #dbe7ec;
+      font-size: 14px;
+      line-height: 1.42;
+      font-weight: 700;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(12, 24, 32, .78), rgba(5, 10, 15, .68));
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .05);
+    }
+
+    .metric-row {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      z-index: 2;
+    }
+
+    .metric {
+      min-height: 54px;
+      padding: 8px;
+      background: rgba(7, 16, 22, .72);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .metric b {
+      display: block;
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .metric span {
+      display: block;
+      color: #d3e1e7;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .note {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      min-height: 64px;
+      padding: 10px 12px;
+      color: #edf8fc;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .note b {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .hero-number {
+      position: absolute;
+      z-index: 1;
+      color: var(--accent);
+      font-size: 126px;
+      line-height: .85;
+      font-weight: 1000;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, .62);
+      opacity: .92;
+    }
+
+    .slash {
+      position: absolute;
+      width: 150px;
+      height: 650px;
+      top: -70px;
+      transform: rotate(15deg);
+      background: linear-gradient(180deg, transparent, var(--accent), transparent);
+      opacity: .24;
+      filter: blur(.2px);
+    }
+
+    .lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(110deg, transparent 0 38%, rgba(255, 255, 255, .06) 38.2% 38.8%, transparent 39%),
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(255, 255, 255, .035) 35px 36px);
+      opacity: .55;
+    }
+
+    .champion {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_result_poster.png");
+      --accent: var(--gold);
+      --line: rgba(255, 211, 93, .52);
+      --glow: rgba(255, 200, 74, .38);
+      --glow-x: 50%;
+      --glow-y: 6%;
+    }
+
+    .champion .title-block { top: 86px; }
+    .champion .hero-number { right: 22px; top: 210px; font-size: 88px; }
+    .champion .metric-row { top: 276px; }
+    .champion .podium {
+      position: absolute;
+      left: 20px;
+      right: 134px;
+      top: 186px;
+      min-height: 78px;
+      padding: 11px 13px;
+      z-index: 2;
+    }
+    .podium b { color: var(--accent); font-size: 28px; display: block; }
+    .podium span { color: #edf6f9; font-size: 13px; font-weight: 800; }
+
+    .comeback {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_result_poster.png");
+      --accent: var(--pink);
+      --line: rgba(255, 114, 195, .48);
+      --glow: rgba(255, 95, 145, .36);
+      --glow-x: 18%;
+      --glow-y: 18%;
+    }
+
+    .comeback .title-block { top: 76px; }
+    .comeback .slash { left: 22px; }
+    .comeback .slash.alt { left: 236px; opacity: .14; }
+    .timeline {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 214px;
+      display: grid;
+      gap: 8px;
+      z-index: 2;
+    }
+    .phase {
+      display: grid;
+      grid-template-columns: 52px 1fr 54px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      background: rgba(9, 15, 24, .72);
+      border: 1px solid rgba(255, 255, 255, .12);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .phase b { color: var(--accent); font-size: 14px; }
+    .phase em { color: #fff; font-style: normal; text-align: right; }
+
+    .endgame {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_result_poster.png");
+      --accent: #9fb0ff;
+      --line: rgba(159, 176, 255, .48);
+      --glow: rgba(93, 142, 255, .32);
+      --glow-x: 74%;
+      --glow-y: 42%;
+    }
+
+    .endgame .title-block { top: 78px; }
+    .endgame .metric-row { bottom: 92px; }
+    .zone {
+      position: absolute;
+      right: 35px;
+      top: 188px;
+      width: 190px;
+      height: 190px;
+      border: 2px solid rgba(165, 190, 255, .58);
+      border-radius: 50%;
+      box-shadow: 0 0 0 26px rgba(120, 150, 255, .08), 0 0 38px rgba(92, 150, 255, .32);
+      z-index: 1;
+    }
+    .zone::before,
+    .zone::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      inset: 36px;
+      border: 1px solid rgba(255, 255, 255, .28);
+    }
+    .zone::after { inset: 70px; background: rgba(255, 211, 93, .28); }
+    .map-callout {
+      position: absolute;
+      left: 20px;
+      top: 220px;
+      width: 194px;
+      min-height: 126px;
+      padding: 12px;
+      z-index: 2;
+    }
+
+    .club {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_club_profile.png");
+      --accent: var(--cyan);
+      --line: rgba(73, 216, 255, .44);
+      --glow: rgba(73, 216, 255, .24);
+      --glow-x: 28%;
+      --glow-y: 16%;
+    }
+
+    .club .title-block { top: 78px; }
+    .dashboard {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 204px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 8px;
+      z-index: 2;
+    }
+    .dash-big {
+      min-height: 152px;
+      padding: 12px;
+    }
+    .dash-big b {
+      display: block;
+      color: var(--accent);
+      font-size: 44px;
+      line-height: .9;
+    }
+    .dash-list { display: grid; gap: 8px; }
+    .dash-item {
+      padding: 9px 10px;
+      background: rgba(7, 16, 22, .72);
+      border: 1px solid rgba(255, 255, 255, .12);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lineup {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_lineup.png");
+      --accent: var(--green);
+      --line: rgba(100, 240, 167, .46);
+      --glow: rgba(80, 240, 176, .25);
+      --glow-x: 74%;
+      --glow-y: 16%;
+    }
+
+    .lineup .title-block { top: 70px; }
+    .slots {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 192px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      z-index: 2;
+    }
+    .slot {
+      min-height: 92px;
+      padding: 10px;
+      background:
+        linear-gradient(135deg, rgba(100, 240, 167, .14), transparent 44%),
+        rgba(5, 15, 20, .76);
+      border: 1px solid rgba(100, 240, 167, .32);
+    }
+    .slot b {
+      display: block;
+      color: var(--accent);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .slot span {
+      color: #dfeaec;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.34;
+    }
+
+    .ace {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_player_spotlight.png");
+      --accent: #b98cff;
+      --line: rgba(185, 140, 255, .46);
+      --glow: rgba(185, 140, 255, .28);
+      --glow-x: 42%;
+      --glow-y: 26%;
+    }
+
+    .ace .title-block { top: 78px; }
+    .portrait {
+      position: absolute;
+      left: 34px;
+      bottom: 114px;
+      width: 176px;
+      height: 232px;
+      background:
+        linear-gradient(180deg, rgba(185, 140, 255, .28), rgba(6, 13, 18, .84)),
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .55), transparent 15%);
+      clip-path: polygon(16% 0, 84% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+      border: 1px solid rgba(185, 140, 255, .52);
+      z-index: 1;
+    }
+    .ace-card {
+      position: absolute;
+      right: 20px;
+      top: 228px;
+      width: 196px;
+      min-height: 142px;
+      padding: 12px;
+      z-index: 2;
+    }
+    .ace-card b { color: var(--accent); font-size: 38px; display: block; line-height: .9; }
+    .ace-card span { color: #edf8fb; font-size: 13px; font-weight: 800; line-height: 1.4; }
+
+    .trophy {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_trophy_wall.png");
+      --accent: var(--gold);
+      --line: rgba(255, 211, 93, .48);
+      --glow: rgba(255, 211, 93, .27);
+      --glow-x: 52%;
+      --glow-y: 10%;
+    }
+
+    .trophy .title-block { top: 72px; }
+    .shelf {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 190px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      z-index: 2;
+    }
+    .plaque {
+      min-height: 130px;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: rgba(6, 12, 16, .72);
+      border: 1px solid rgba(255, 211, 93, .30);
+    }
+    .plaque b {
+      display: block;
+      color: var(--accent);
+      font-size: 40px;
+      line-height: .9;
+    }
+    .plaque span { color: #e8f2f5; font-size: 12px; font-weight: 800; }
+
+    .season {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_club_profile.png");
+      --accent: #8cff9f;
+      --line: rgba(140, 255, 159, .42);
+      --glow: rgba(90, 255, 150, .22);
+      --glow-x: 78%;
+      --glow-y: 14%;
+    }
+
+    .season .title-block { top: 74px; }
+    .chart {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 198px;
+      min-height: 154px;
+      padding: 12px;
+      z-index: 2;
+    }
+    .bars {
+      height: 84px;
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+    .bars i {
+      flex: 1;
+      display: block;
+      background: linear-gradient(180deg, var(--accent), rgba(140, 255, 159, .22));
+      min-height: 18px;
+    }
+    .chart-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #dff0e4;
+    }
+
+    .recruit {
+      --bg: url("../../Assets/IdleDemo/Resources/IdleDemo/Art/share_bg_recruit_luck.png");
+      --accent: #ff9bea;
+      --line: rgba(255, 155, 234, .48);
+      --glow: rgba(255, 120, 235, .32);
+      --glow-x: 36%;
+      --glow-y: 20%;
+    }
+
+    .recruit .title-block { top: 72px; }
+    .ticket {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 206px;
+      min-height: 142px;
+      padding: 14px;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 0 50%, transparent 0 16px, rgba(8, 14, 20, .82) 17px),
+        radial-gradient(circle at 100% 50%, transparent 0 16px, rgba(8, 14, 20, .82) 17px);
+      border: 1px solid rgba(255, 155, 234, .42);
+    }
+    .ticket b {
+      display: block;
+      color: var(--accent);
+      font-size: 44px;
+      line-height: .9;
+    }
+    .ticket span {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .ticket p {
+      margin: 8px 0 0;
+      color: #e9f2f4;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="sheet-header">
+      <div>
+        <h1>分享卡 UI 设计稿 / 高密度视觉方向</h1>
+        <p>目标：每张分享卡不再复用同一套“底图 + 三个信息块”，而是根据内容类型建立专属构图。保留商业手游电竞感，同时减少空泛留白，让玩家一眼知道这张卡为什么值得分享。</p>
+      </div>
+      <div class="principles">
+        <div><b>专属背景</b>冠军、阵容、选手、招募、荣誉、经营各用不同底图和主色。</div>
+        <div><b>专属布局</b>奖杯证书、阵容槽位、MVP 聚光、经营仪表盘分开设计。</div>
+        <div><b>专属特效</b>光束、斜切、圈层、扫描线、票券、陈列架对应内容语义。</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="panel" id="mock-champion">
+        <h2>01 冠军战报卡 <span>高荣誉 / 强传播</span></h2>
+        <div class="card champion">
+          <div class="lines"></div>
+          <div class="top"><div class="badge">BOOYAH CHAMPION</div><div class="tag">#RoadToBooyah</div></div>
+          <div class="title-block">
+            <div class="kicker">Grand Final Result</div>
+            <h3 class="title">冠军俱乐部<br>封面</h3>
+            <div class="copy">把胜利、MVP 和排名集中到一张强仪式感海报。</div>
+          </div>
+          <div class="podium glass"><b>BOOYAH</b><span>Booyah Academy / 决赛圈关键击倒</span></div>
+          <div class="hero-number">#1</div>
+          <div class="metric-row">
+            <div class="metric"><b>1/16</b><span>最终排名</span></div>
+            <div class="metric"><b>8</b><span>本场击倒</span></div>
+            <div class="metric"><b>+420</b><span>粉丝增长</span></div>
+          </div>
+          <div class="note glass"><b>高光</b>Ryan 决赛圈抓到侧翼机会，完成最后一波收割。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-comeback">
+        <h2>02 翻盘战报卡 <span>剧情感 / 节奏反差</span></h2>
+        <div class="card comeback">
+          <div class="slash"></div><div class="slash alt"></div><div class="lines"></div>
+          <div class="top"><div class="badge">COMEBACK RUN</div><div class="tag">#ClutchGame</div></div>
+          <div class="title-block">
+            <div class="kicker">From Low Ground To Top 2</div>
+            <h3 class="title">逆风翻盘<br>战报</h3>
+            <div class="copy">用斜切动势和时间线突出“从劣势到反超”的故事。</div>
+          </div>
+          <div class="timeline">
+            <div class="phase"><b>早期</b><span>落点保守，资源不足</span><em>C</em></div>
+            <div class="phase"><b>中期</b><span>Mina 指挥换线绕圈</span><em>A</em></div>
+            <div class="phase"><b>后期</b><span>Luca 高点架枪完成反超</span><em>S</em></div>
+          </div>
+          <div class="note glass"><b>转折</b>不是普通战报，是“玩家愿意晒”的比赛剧情。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-endgame">
+        <h2>03 决赛圈高光卡 <span>战术判断 / 圈层视觉</span></h2>
+        <div class="card endgame">
+          <div class="zone"></div><div class="lines"></div>
+          <div class="top"><div class="badge">FINAL CIRCLE</div><div class="tag">#ZoneHold</div></div>
+          <div class="title-block">
+            <div class="kicker">Live Tactical Snapshot</div>
+            <h3 class="title">稳圈边<br>守住排名</h3>
+            <div class="copy">用圈层和地图小面板表达“最后一圈的正确决策”。</div>
+          </div>
+          <div class="map-callout glass"><div class="kicker">Decision</div><div class="copy">放弃空投，卡南侧山脊，保留 4 人完整编制。</div></div>
+          <div class="metric-row">
+            <div class="metric"><b>42s</b><span>下一圈刷新</span></div>
+            <div class="metric"><b>4/4</b><span>队员存活</span></div>
+            <div class="metric"><b>#3</b><span>当前排名</span></div>
+          </div>
+          <div class="note glass"><b>看点</b>适合分享“我这把指挥得很对”的战术瞬间。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-club">
+        <h2>04 俱乐部名片 <span>经营成果 / 档案感</span></h2>
+        <div class="card club">
+          <div class="lines"></div>
+          <div class="top"><div class="badge">CLUB ID</div><div class="tag">#ClubProfile</div></div>
+          <div class="title-block">
+            <div class="kicker">Booyah Academy</div>
+            <h3 class="title">经营仪表盘<br>名片</h3>
+            <div class="copy">不是战报海报，而是俱乐部资产、评级和成长档案。</div>
+          </div>
+          <div class="dashboard">
+            <div class="dash-big glass"><b>A</b><span>俱乐部评级</span><div class="copy">下一目标：升入精英联赛。</div></div>
+            <div class="dash-list">
+              <div class="dash-item">选手 12 / 队伍 2</div>
+              <div class="dash-item">声望 620 / 粉丝 18.4k</div>
+              <div class="dash-item">最强选手 Ryan</div>
+            </div>
+          </div>
+          <div class="note glass"><b>分享理由</b>适合玩家展示“我的俱乐部养成到什么阶段”。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-lineup">
+        <h2>05 阵容发布卡 <span>四人槽位 / 队伍配置</span></h2>
+        <div class="card lineup">
+          <div class="lines"></div>
+          <div class="top"><div class="badge">LINEUP DROP</div><div class="tag">#Starting4</div></div>
+          <div class="title-block">
+            <div class="kicker">Alpha Squad</div>
+            <h3 class="title">主力阵容<br>发布</h3>
+            <div class="copy">阵容卡要像队伍海报，四个槽位是主体，不再只是一行名单。</div>
+          </div>
+          <div class="slots">
+            <div class="slot"><b>Ryan</b><span>突击 / Entry core<br>枪法 82</span></div>
+            <div class="slot"><b>Luca</b><span>狙击 / 高点架枪<br>稳定 76</span></div>
+            <div class="slot"><b>Mina</b><span>指挥 / 转移判断<br>沟通 84</span></div>
+            <div class="slot"><b>Diego</b><span>支援 / 补给恢复<br>默契 72</span></div>
+          </div>
+          <div class="note glass"><b>结构</b>每个槽位都有定位和亮点，适合晒阵容构筑。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-ace">
+        <h2>06 MVP / 最强选手卡 <span>角色聚光 / 个人档案</span></h2>
+        <div class="card ace">
+          <div class="portrait"></div><div class="lines"></div>
+          <div class="top"><div class="badge">ACE PLAYER</div><div class="tag">#MVPFocus</div></div>
+          <div class="title-block">
+            <div class="kicker">Player Spotlight</div>
+            <h3 class="title">王牌选手<br>聚光灯</h3>
+            <div class="copy">主视觉是人，不是数据表；数据只服务于角色价值。</div>
+          </div>
+          <div class="ace-card glass"><b>Ryan</b><span>Elite / Assault<br>综合评分 86<br>Trait：Stable Carry</span></div>
+          <div class="metric-row" style="bottom:92px">
+            <div class="metric"><b>82</b><span>突击</span></div>
+            <div class="metric"><b>70</b><span>枪法</span></div>
+            <div class="metric"><b>91%</b><span>体能</span></div>
+          </div>
+          <div class="note glass"><b>亮点</b>适合从战报 MVP 或最强选手入口触发。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-trophy">
+        <h2>07 荣誉墙 / 奖杯卡 <span>陈列感 / 历史记录</span></h2>
+        <div class="card trophy">
+          <div class="lines"></div>
+          <div class="top"><div class="badge">TROPHY WALL</div><div class="tag">#HallOfFame</div></div>
+          <div class="title-block">
+            <div class="kicker">Hall Of Fame</div>
+            <h3 class="title">奖杯荣誉<br>陈列卡</h3>
+            <div class="copy">荣誉卡突出“收集与历史”，比普通战报更稳定、更正式。</div>
+          </div>
+          <div class="shelf">
+            <div class="plaque"><div><b>3</b><span>冠军奖杯</span></div></div>
+            <div class="plaque"><div><b>#1</b><span>历史最佳</span></div></div>
+            <div class="plaque"><div><b>18</b><span>大型赛事</span></div></div>
+          </div>
+          <div class="note glass"><b>陈列</b>用奖牌牌匾和横向展架表达长期经营沉淀。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-season">
+        <h2>08 赛季总结卡 <span>阶段收束 / 成长曲线</span></h2>
+        <div class="card season">
+          <div class="lines"></div>
+          <div class="top"><div class="badge">SEASON RECAP</div><div class="tag">#SeasonScore</div></div>
+          <div class="title-block">
+            <div class="kicker">Season S1 Recap</div>
+            <h3 class="title">赛季经营<br>总结</h3>
+            <div class="copy">赛季卡不是单场胜负，而是把成长、粉丝、声望压缩成成绩单。</div>
+          </div>
+          <div class="chart glass">
+            <div class="bars"><i style="height:42%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:74%"></i></div>
+            <div class="chart-row"><span>粉丝 +18.4k</span><span>声望 +620</span><span>最佳 #3</span></div>
+          </div>
+          <div class="metric-row" style="bottom:92px">
+            <div class="metric"><b>S1</b><span>赛季</span></div>
+            <div class="metric"><b>12</b><span>比赛</span></div>
+            <div class="metric"><b>A</b><span>评级</span></div>
+          </div>
+          <div class="note glass"><b>使用场景</b>赛季节点、里程碑、回流活动都可以用。</div>
+        </div>
+      </article>
+
+      <article class="panel" id="mock-recruit">
+        <h2>09 招募欧皇卡 <span>抽到好人 / 票券庆祝</span></h2>
+        <div class="card recruit">
+          <div class="lines"></div>
+          <div class="top"><div class="badge">LUCKY RECRUIT</div><div class="tag">#StarPull</div></div>
+          <div class="title-block">
+            <div class="kicker">Scouting Result</div>
+            <h3 class="title">明星签约<br>庆祝卡</h3>
+            <div class="copy">招募卡要像“抽到好东西”的结果页，强调惊喜和稀有度。</div>
+          </div>
+          <div class="ticket">
+            <b>SIGNED</b>
+            <span>Nova / Star Commander</span>
+            <p>试训第 4 次签下明星指挥，签约成本 520，直接补齐主队短板。</p>
+          </div>
+          <div class="metric-row" style="bottom:92px">
+            <div class="metric"><b>Star</b><span>选手品质</span></div>
+            <div class="metric"><b>520</b><span>签约成本</span></div>
+            <div class="metric"><b>4</b><span>招募次数</span></div>
+          </div>
+          <div class="note glass"><b>触发</b>只在签到明星或超级巨星时弹，避免廉价化。</div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

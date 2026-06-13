@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IdleDemo UI Effect Mockups</title>
+  <style>
+    :root {
+      --gold: #f4bd48;
+      --gold-2: #8b5f18;
+      --cyan: #20d7ff;
+      --green: #39e08b;
+      --red: #ff5b55;
+      --ink: #061018;
+      --panel: rgba(8, 18, 27, .78);
+      --panel-2: rgba(11, 28, 40, .66);
+      --line: rgba(103, 190, 220, .32);
+      --line-strong: rgba(244, 189, 72, .62);
+      --text: #eef7ff;
+      --muted: #9eb3c2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #05090d;
+      color: var(--text);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+
+    body.single .board {
+      width: 1366px;
+      padding: 0;
+    }
+
+    body.single .board-title,
+    body.single .board-note {
+      display: none;
+    }
+
+    body.single .mock-screen {
+      display: none;
+      margin: 0;
+      border: 0;
+      box-shadow: none;
+    }
+
+    body.single .mock-screen.active-shot {
+      display: block;
+    }
+
+    .board {
+      width: 1480px;
+      margin: 0 auto;
+      padding: 28px 0 46px;
+    }
+
+    .board-title {
+      margin: 0 0 18px;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+
+    .board-note {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .mock-screen {
+      position: relative;
+      width: 1366px;
+      height: 768px;
+      margin: 0 auto 34px;
+      overflow: hidden;
+      background: #061018;
+      box-shadow: 0 22px 70px rgba(0, 0, 0, .42);
+      border: 1px solid rgba(255, 255, 255, .06);
+      isolation: isolate;
+    }
+
+    .mock-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to top, rgba(1, 6, 10, 1) 0, rgba(1, 6, 10, .98) 118px, rgba(1, 6, 10, .82) 214px, transparent 310px),
+        linear-gradient(90deg, rgba(2, 5, 8, .92), rgba(2, 7, 12, .42) 46%, rgba(2, 5, 8, .82)),
+        radial-gradient(circle at 58% 16%, rgba(32, 215, 255, .16), transparent 28%),
+        var(--bg);
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05) contrast(1.05);
+      z-index: -3;
+    }
+
+    .mock-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
+      pointer-events: none;
+      opacity: .42;
+      z-index: -2;
+    }
+
+    .home, .recruit, .teams { --bg: url("../images/ff_esports_style_home_reference.png"); }
+    .roster, .training { --bg: url("../images/ff_esports_style_roster_training_reference.png"); }
+    .tournament, .realtime { --bg: url("../images/ff_esports_style_battlefield_reference.png"); }
+    .report { --bg: url("../images/ff_esports_style_report_share_reference.png"); }
+
+    .topbar {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 18px;
+      height: 76px;
+      display: grid;
+      grid-template-columns: 260px 1fr 420px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .crest {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: #110b03;
+      font-size: 30px;
+      font-weight: 900;
+      background: linear-gradient(145deg, #ffe08b, #b77716);
+      clip-path: polygon(50% 0, 91% 22%, 83% 82%, 50% 100%, 17% 82%, 9% 22%);
+      box-shadow: 0 0 24px rgba(244, 189, 72, .42);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      height: 48px;
+      padding: 4px;
+      background: rgba(5, 12, 18, .58);
+      border: 1px solid rgba(135, 202, 228, .22);
+    }
+
+    .nav div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bdd4df;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: rgba(14, 26, 36, .56);
+    }
+
+    .nav .active {
+      color: #150e04;
+      background: linear-gradient(100deg, #ffd978, #bd7b14);
+      border-color: rgba(255, 230, 160, .65);
+      box-shadow: 0 0 22px rgba(244, 189, 72, .24);
+    }
+
+    .wallet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .resource {
+      min-height: 42px;
+      padding: 7px 10px;
+      background: rgba(5, 12, 18, .72);
+      border: 1px solid rgba(135, 202, 228, .22);
+    }
+
+    .resource b {
+      display: block;
+      color: var(--gold);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .resource span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .rail {
+      position: absolute;
+      left: 28px;
+      top: 118px;
+      bottom: 26px;
+      width: 198px;
+      display: grid;
+      grid-template-rows: repeat(7, 54px) 1fr;
+      gap: 8px;
+    }
+
+    .rail-item {
+      display: grid;
+      grid-template-columns: 34px 1fr 18px;
+      align-items: center;
+      padding: 0 12px;
+      background: rgba(3, 10, 15, .72);
+      border: 1px solid rgba(135, 202, 228, .16);
+      color: #cfe3ee;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .rail-item.active {
+      color: #150f05;
+      border-color: rgba(255, 225, 150, .72);
+      background: linear-gradient(90deg, rgba(255, 219, 119, .95), rgba(177, 113, 18, .88));
+    }
+
+    .rail-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      border: 1px solid rgba(32, 215, 255, .3);
+      background: rgba(20, 54, 70, .48);
+    }
+
+    .active .rail-icon {
+      color: #140d03;
+      border-color: rgba(40, 22, 0, .18);
+      background: rgba(255, 255, 255, .23);
+    }
+
+    .main {
+      position: absolute;
+      left: 252px;
+      right: 28px;
+      top: 118px;
+      bottom: 26px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero {
+      min-height: 120px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 24px;
+      align-items: end;
+      background: linear-gradient(90deg, rgba(5, 14, 21, .68), rgba(12, 35, 48, .28));
+      border: 1px solid rgba(135, 202, 228, .22);
+      box-shadow: inset 0 0 60px rgba(32, 215, 255, .08);
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 8px 0 6px;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
+    }
+
+    .hero p {
+      margin: 0;
+      color: #c6d7e3;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .status-card {
+      padding: 14px;
+      background: rgba(5, 13, 20, .68);
+      border: 1px solid var(--line);
+    }
+
+    .status-card .value {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .layout-home {
+      grid-template-rows: 120px 1fr 92px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) 370px;
+      gap: 14px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr) 330px;
+      gap: 14px;
+    }
+
+    .panel {
+      position: relative;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .025);
+    }
+
+    .panel.strong {
+      background: linear-gradient(180deg, rgba(13, 33, 47, .86), rgba(5, 13, 20, .76));
+      border-color: rgba(244, 189, 72, .34);
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 14px;
+      color: #f1f7ff;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .panel-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chip-row, .action-row, .metric-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .chip-row { grid-template-columns: repeat(4, 1fr); }
+    .metric-grid { grid-template-columns: repeat(3, 1fr); }
+    .action-row { grid-template-columns: repeat(3, 1fr); }
+
+    .chip, .metric, .action, .card {
+      background: rgba(8, 22, 32, .72);
+      border: 1px solid rgba(135, 202, 228, .22);
+    }
+
+    .chip, .metric {
+      min-height: 64px;
+      padding: 12px;
+    }
+
+    .chip b, .metric b {
+      display: block;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .chip span, .metric span, .card span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .action {
+      min-height: 86px;
+      padding: 14px;
+      border-color: rgba(244, 189, 72, .38);
+      background: linear-gradient(145deg, rgba(23, 43, 55, .82), rgba(10, 18, 25, .78));
+    }
+
+    .action b {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--gold);
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      color: #140d03;
+      font-weight: 900;
+      background: linear-gradient(100deg, #ffd978, #c38318);
+      border: 1px solid rgba(255, 233, 170, .65);
+      box-shadow: 0 0 18px rgba(244, 189, 72, .18);
+    }
+
+    .button.secondary {
+      color: #dbefff;
+      background: rgba(10, 28, 39, .78);
+      border-color: rgba(135, 202, 228, .28);
+      box-shadow: none;
+    }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 50px;
+      padding: 6px 10px;
+      background:
+        linear-gradient(90deg, rgba(4, 11, 17, .82), rgba(8, 26, 38, .74), rgba(4, 11, 17, .82));
+      border: 1px solid rgba(135, 202, 228, .22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .04),
+        0 -14px 34px rgba(0, 0, 0, .26);
+    }
+
+    .bottom-actions .button {
+      position: relative;
+      min-width: 150px;
+      min-height: 38px;
+      padding: 0 18px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .bottom-actions .button:not(.secondary) {
+      min-width: 172px;
+      background:
+        linear-gradient(100deg, #ffe08a 0%, #d49422 58%, #9d5d10 100%);
+      border-color: rgba(255, 238, 183, .72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .34),
+        0 0 20px rgba(244, 189, 72, .22);
+    }
+
+    .bottom-actions .button.secondary {
+      min-width: 132px;
+      color: #c6dcea;
+      background:
+        linear-gradient(180deg, rgba(10, 32, 45, .68), rgba(5, 14, 22, .78));
+      border-color: rgba(135, 202, 228, .24);
+    }
+
+    .bottom-actions .button.secondary::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(32, 215, 255, .48), transparent);
+    }
+
+    .player-list, .candidate-list, .team-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .player-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      min-height: 112px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(32, 215, 255, .56);
+      background:
+        radial-gradient(circle at 55% 28%, rgba(255, 255, 255, .28), transparent 22%),
+        linear-gradient(145deg, rgba(244, 189, 72, .46), rgba(26, 177, 218, .52)),
+        #0e2a38;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, .45);
+    }
+
+    .card h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .rare { color: var(--cyan); }
+    .bar {
+      height: 8px;
+      margin-top: 9px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      padding: 10px;
+      min-height: 52px;
+      background: rgba(6, 16, 24, .74);
+      border: 1px solid rgba(135, 202, 228, .18);
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .mini-stat span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .facility {
+      min-height: 128px;
+      padding: 14px;
+      background: rgba(8, 22, 32, .72);
+      border: 1px solid rgba(135, 202, 228, .25);
+    }
+
+    .facility .glyph, .objective .glyph {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 22px;
+      background: rgba(255, 198, 76, .1);
+      border: 1px solid rgba(244, 189, 72, .35);
+    }
+
+    .facility b, .objective b {
+      display: block;
+      font-size: 16px;
+    }
+
+    .facility span, .objective span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .map {
+      position: relative;
+      min-height: 292px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 42% 42%, rgba(32, 215, 255, .26), transparent 16%),
+        radial-gradient(circle at 60% 52%, rgba(244, 189, 72, .18), transparent 20%),
+        linear-gradient(145deg, rgba(10, 36, 49, .82), rgba(5, 13, 20, .76));
+      border: 1px solid rgba(135, 202, 228, .26);
+    }
+
+    .map::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 2px solid rgba(32, 215, 255, .35);
+      transform: rotate(-7deg);
+    }
+
+    .map .zone {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      left: 420px;
+      top: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 189, 72, .72);
+      box-shadow: 0 0 40px rgba(244, 189, 72, .18);
+    }
+
+    .map .pin {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 54px 1fr 92px;
+      gap: 12px;
+      align-items: center;
+      min-height: 50px;
+      padding: 9px 12px;
+      background: rgba(6, 16, 24, .72);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .event strong { color: var(--gold); }
+    .rank-card {
+      min-height: 166px;
+      padding: 18px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 209, 98, .92), rgba(155, 88, 15, .92));
+      color: #160f05;
+      border: 1px solid rgba(255, 237, 182, .72);
+    }
+
+    .rank-card b {
+      display: block;
+      font-size: 50px;
+      line-height: 1;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr 310px;
+      gap: 14px;
+    }
+
+    /* v3 density pass */
+    .topbar {
+      top: 14px;
+      height: 64px;
+      grid-template-columns: 245px 1fr 398px;
+      gap: 12px;
+    }
+
+    .crest {
+      width: 50px;
+      height: 50px;
+      font-size: 25px;
+    }
+
+    .brand {
+      grid-template-columns: 50px 1fr;
+      gap: 11px;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+    }
+
+    .brand span {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .nav {
+      height: 42px;
+      gap: 5px;
+    }
+
+    .resource {
+      min-height: 38px;
+      padding: 6px 9px;
+    }
+
+    .resource b {
+      font-size: 16px;
+    }
+
+    .rail {
+      top: 98px;
+      bottom: 20px;
+      width: 190px;
+      grid-template-rows: repeat(7, 48px) 1fr;
+      gap: 6px;
+    }
+
+    .rail-item {
+      grid-template-columns: 30px 1fr 16px;
+      font-size: 15px;
+    }
+
+    .rail-icon {
+      width: 23px;
+      height: 23px;
+      font-size: 12px;
+    }
+
+    .main {
+      top: 98px;
+      bottom: 20px;
+      gap: 10px;
+    }
+
+    .layout-home {
+      grid-template-rows: 88px 1fr 54px;
+    }
+
+    .main[style*="grid-template-rows:118px"] {
+      grid-template-rows: 88px 1fr 50px !important;
+    }
+
+    .main[style*="grid-template-rows:118px 1fr 58px"] {
+      grid-template-rows: 88px 1fr 50px !important;
+    }
+
+    .hero {
+      min-height: 88px;
+      padding: 15px 20px;
+      grid-template-columns: 1fr 250px;
+    }
+
+    .hero h2 {
+      margin: 4px 0;
+      font-size: 28px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .status-card {
+      padding: 10px 12px;
+      align-self: stretch;
+    }
+
+    .status-card .value {
+      margin-top: 4px;
+      font-size: 20px;
+    }
+
+    .panel {
+      padding: 12px;
+    }
+
+    .panel-title {
+      margin-bottom: 9px;
+      font-size: 18px;
+    }
+
+    .chip-row {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .chip,
+    .metric {
+      min-height: 50px;
+      padding: 9px 10px;
+    }
+
+    .chip b,
+    .metric b {
+      font-size: 16px;
+    }
+
+    .chip span,
+    .metric span,
+    .card span {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .action {
+      min-height: 62px;
+      padding: 10px 12px;
+    }
+
+    .action b {
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .button {
+      min-height: 36px;
+      padding: 0 12px;
+    }
+
+    .bottom-actions {
+      gap: 7px;
+    }
+
+    .card {
+      min-height: 86px;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      padding: 9px 10px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+    }
+
+    .card h3 {
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .detail-grid {
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .mini-stat {
+      min-height: 43px;
+      padding: 7px;
+      font-size: 13px;
+    }
+
+    .mini-stat span {
+      margin-top: 2px;
+      font-size: 10px;
+    }
+
+    .facility-grid {
+      gap: 8px;
+    }
+
+    .facility {
+      min-height: 100px;
+      padding: 10px;
+    }
+
+    .facility .glyph,
+    .objective .glyph {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 7px;
+      font-size: 18px;
+    }
+
+    .facility b,
+    .objective b {
+      font-size: 14px;
+    }
+
+    .facility span,
+    .objective span {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .map {
+      min-height: 254px;
+    }
+
+    .event {
+      min-height: 42px;
+      grid-template-columns: 48px 1fr 70px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .dense-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .dense-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 70px;
+      gap: 8px;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 8px;
+      background: rgba(5, 14, 20, .68);
+      border: 1px solid rgba(135, 202, 228, .18);
+      color: #dcebf5;
+      font-size: 12px;
+    }
+
+    .dense-row b {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .dense-row em {
+      color: var(--green);
+      font-style: normal;
+      text-align: right;
+    }
+
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      min-height: 28px;
+      display: grid;
+      place-items: center;
+      color: #dcebf5;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(7, 24, 34, .74);
+      border: 1px solid rgba(135, 202, 228, .2);
+    }
+
+    .layout-home {
+      grid-template-rows: 88px 1fr;
+    }
+
+    .main[style*="grid-template-rows:118px"] {
+      grid-template-rows: 88px 1fr !important;
+    }
+
+    .main[style*="grid-template-rows:118px 1fr 58px"] {
+      grid-template-rows: 88px 1fr !important;
+    }
+
+    .bottom-actions {
+      display: none !important;
+    }
+
+    .context-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .context-actions.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .context-actions .button {
+      min-height: 34px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <h1 class="board-title">IdleDemo UI 预期效果图 v3 高密度版</h1>
+    <p class="board-note">方向：压缩 hero、顶部和底栏，把空白改成经营队列、短板、收益预测、状态矩阵和时间线；保留电竞俱乐部商业质感。</p>
+
+    <section class="mock-screen home">
+      <div class="topbar">
+        <div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Lv.2 / Rating C</span></div></div>
+        <div class="nav"><div class="active">俱乐部</div><div>招募</div><div>选手</div><div>队伍</div><div>训练</div><div>赛事</div><div>展示</div></div>
+        <div class="wallet"><div class="resource"><b>1,800</b><span>资金</span></div><div class="resource"><b>110</b><span>声望</span></div><div class="resource"><b>200</b><span>粉丝</span></div></div>
+      </div>
+      <nav class="rail">
+        <div class="rail-item active"><span class="rail-icon">⌂</span>大厅<span>›</span></div><div class="rail-item"><span class="rail-icon">↯</span>训练<span>›</span></div><div class="rail-item"><span class="rail-icon">◎</span>任务<span>›</span></div><div class="rail-item"><span class="rail-icon">✦</span>福利<span>›</span></div><div class="rail-item"><span class="rail-icon">杯</span>赛事<span>›</span></div><div class="rail-item"><span class="rail-icon">志</span>日志<span>›</span></div>
+      </nav>
+      <div class="main layout-home">
+        <div class="hero"><div><div class="kicker">Club Command</div><h2>俱乐部指挥台</h2><p>首屏只放本轮最重要的经营判断：资源、主队、下一场比赛和今日收益动作。</p></div><div class="status-card">下场大型赛开放倒计时<span class="value">87.5 秒</span></div></div>
+        <div class="two-col">
+          <div class="panel strong"><div class="panel-title">主队运营 <span>资源 / 阵容 / 战报</span></div><div class="chip-row"><div class="chip"><b>1,800</b><span>资金</span></div><div class="chip"><b>110</b><span>声望</span></div><div class="chip"><b>200</b><span>粉丝</span></div><div class="chip"><b>4 / 4</b><span>一队满编</span></div><div class="chip"><b>#14</b><span>上场排名</span></div><div class="chip"><b>均衡</b><span>推荐打法</span></div></div><div class="detail-grid"><div class="mini-stat">Ryan<span>核心突击</span></div><div class="mini-stat">Luca<span>远程架枪</span></div><div class="mini-stat">Mina<span>指挥</span></div><div class="mini-stat">Diego<span>支援</span></div></div><div class="dense-list"><div class="dense-row"><b>12:00</b><span>大型赛冷却结束，确认一队参赛</span><em>收益高</em></div><div class="dense-row"><b>短板</b><span>地图判断 55，上一场转移慢</span><em>训练</em></div><div class="dense-row"><b>预算</b><span>保留 600 资金，允许刷新候选池 1 次</span><em>可执行</em></div><div class="dense-row"><b>招募</b><span>优先指挥/支援，过滤突击重复位</span><em>待办</em></div><div class="dense-row"><b>商业</b><span>二队未成型，一队暂不派商业赛</span><em>锁定</em></div><div class="dense-row"><b>社媒</b><span>战报分享可拉粉，建议赛后发布</span><em>+粉丝</em></div></div></div>
+          <div class="panel"><div class="panel-title">今日决策 <span>优先级排序</span></div><div class="action"><b>领取周目标奖励</b><span>资源刚好够刷新候选池，先领再招募。</span></div><div class="context-actions"><div class="button">领取奖励</div><div class="button secondary">查看目标</div></div><div class="action" style="margin-top:8px;"><b>赛前训练</b><span>上一场暴露定位和地图判断问题。</span></div><div class="tag-grid"><div class="tag">可参赛</div><div class="tag">可招募</div><div class="tag">需训练</div><div class="tag">可分享</div></div><div class="dense-list"><div class="dense-row"><b>目标</b><span>大型赛进入前 10</span><em>+声望</em></div><div class="dense-row"><b>收益</b><span>分享战报拉粉，优先社媒曝光</span><em>+粉丝</em></div></div><div class="context-actions three"><div class="button secondary">查看队伍</div><div class="button secondary">参赛</div><div class="button secondary">分享</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mock-screen recruit">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Recruit Center</span></div></div><div class="nav"><div>俱乐部</div><div class="active">招募</div><div>选手</div><div>队伍</div><div>训练</div><div>赛事</div><div>展示</div></div><div class="wallet"><div class="resource"><b>3</b><span>试训券</span></div><div class="resource"><b>1/3</b><span>深度侦察</span></div><div class="resource"><b>30</b><span>数据</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-rows:118px 1fr 58px;">
+        <div class="hero"><div><div class="kicker">Scouting</div><h2>招募中心</h2><p>候选人用“稀有度 + 定位缺口 + 签约成本”快速决策，不把完整属性铺成表格。</p></div><div class="status-card">当前缺口<span class="value">支援 / 指挥</span></div></div>
+        <div class="three-col">
+          <div class="panel"><div class="panel-title">招募策略 <span>本轮过滤</span></div><div class="metric-grid" style="grid-template-columns:1fr;"><div class="metric"><b>预算 900</b><span>保留 600 训练资金</span></div><div class="metric"><b>优先稀有</b><span>只深度侦察 A/S 档</span></div><div class="metric"><b>团队补位</b><span>优先非突击位</span></div></div><div class="dense-list"><div class="dense-row"><b>缺口</b><span>主队缺指挥替补，二队缺支援</span><em>高</em></div><div class="dense-row"><b>底线</b><span>签约后资金不得低于 450</span><em>锁定</em></div><div class="dense-row"><b>动作</b><span>先侦察 Nova，再比较 Echo</span><em>2步</em></div></div></div>
+          <div class="panel strong"><div class="panel-title">候选池 <span>三张大卡，动作聚焦</span></div><div class="player-list"><div class="card"><div class="avatar"></div><div><h3>Nova <span class="rare">[史诗]</span></h3><span>指挥 / 学习 82 / 签约 520</span><div class="bar"><i style="width:82%"></i></div></div></div><div class="card"><div class="avatar"></div><div><h3>Echo <span class="rare">[稀有]</span></h3><span>支援 / 心态 74 / 签约 410</span><div class="bar"><i style="width:74%"></i></div></div></div><div class="card"><div class="avatar"></div><div><h3>Vera <span class="rare">[稀有]</span></h3><span>狙击 / 枪法 79 / 签约 450</span><div class="bar"><i style="width:79%"></i></div></div></div><div class="card"><div class="avatar"></div><div><h3>Ken <span class="rare">[普通]</span></h3><span>突击 / 体能 69 / 签约 280</span><div class="bar"><i style="width:69%"></i></div></div></div></div></div>
+          <div class="panel"><div class="panel-title">侦察详情 <span>选中 Nova</span></div><div class="action"><b>隐藏特质</b><span>大赛阶段发挥 +8%，适合主队指挥位。</span></div><div class="context-actions"><div class="button secondary">深度侦察</div><div class="button">签约 Nova</div></div><div class="action" style="margin-top:8px;"><b>签约判断</b><span>会消耗预算，但能补齐队伍短板。</span></div><div class="tag-grid"><div class="tag">指挥 82</div><div class="tag">学习 82</div><div class="tag">签约 520</div><div class="tag">史诗</div></div><div class="dense-list"><div class="dense-row"><b>风险</b><span>若签约失败，本轮不再刷新</span><em>中</em></div><div class="dense-row"><b>替代</b><span>Echo 成本低，但上限不足</span><em>备选</em></div></div><div class="context-actions"><div class="button secondary">加入名单</div><div class="button secondary">刷新候选</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mock-screen roster">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Roster</span></div></div><div class="nav"><div>俱乐部</div><div>招募</div><div class="active">选手</div><div>队伍</div><div>训练</div><div>赛事</div><div>展示</div></div><div class="wallet"><div class="resource"><b>8</b><span>选手</span></div><div class="resource"><b>4</b><span>主队</span></div><div class="resource"><b>C</b><span>评级</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-columns:420px 1fr; grid-template-rows:118px 1fr 58px;">
+        <div class="hero" style="grid-column:1 / 3;"><div><div class="kicker">Player Management</div><h2>选手管理</h2><p>左侧是当前选手的训练与定位决策，右侧是可扫描的选手卡库。</p></div><div class="status-card">当前选中<span class="value">Ryan / 突击</span></div></div>
+        <div class="panel strong"><div class="panel-title">当前选手 <span>定位 / 训练 / 执行</span></div><div class="card" style="grid-template-columns:78px 1fr; min-height:94px;"><div class="avatar" style="width:78px;height:78px;"></div><div><h3>Ryan <span class="rare">[稀有]</span></h3><span>突击 / 枪法 / 平稳，建议 Entry core</span><div class="bar"><i style="width:82%"></i></div></div></div><div class="detail-grid"><div class="mini-stat">82<span>突击</span></div><div class="mini-stat">70<span>枪法</span></div><div class="mini-stat">62<span>狙击</span></div><div class="mini-stat">55<span>地图</span></div></div><div class="dense-list"><div class="dense-row"><b>短板</b><span>地图判断低，影响圈边转移</span><em>优先</em></div><div class="dense-row"><b>状态</b><span>体能 91%，心态稳定</span><em>可赛</em></div></div><div class="action-row" style="margin-top:9px;"><div class="button secondary">设定位</div><div class="button secondary">换方向</div><div class="button">执行训练</div></div></div>
+        <div class="panel"><div class="panel-title">选手卡库 <span>两列扫描，少铺按钮</span></div><div class="player-list"><div class="card"><div class="avatar"></div><div><h3>Ryan <span class="rare">[选中]</span></h3><span>突击 / 稳定发挥</span><div class="bar"><i style="width:82%"></i></div></div></div><div class="card"><div class="avatar"></div><div><h3>Luca</h3><span>狙击 / 远程架枪</span><div class="bar"><i style="width:70%"></i></div></div></div><div class="card"><div class="avatar"></div><div><h3>Mina</h3><span>指挥 / 阵地判断</span><div class="bar"><i style="width:76%"></i></div></div></div><div class="card"><div class="avatar"></div><div><h3>Diego</h3><span>支援 / 补给恢复</span><div class="bar"><i style="width:68%"></i></div></div></div></div><div class="tag-grid"><div class="tag">主队 4/4</div><div class="tag">候补 4</div><div class="tag">疲劳 1</div><div class="tag">可训练 6</div></div><div class="dense-list"><div class="dense-row"><b>排序</b><span>按当前战报短板自动排序</span><em>地图</em></div><div class="dense-row"><b>建议</b><span>Ryan 训练地图，Mina 保持指挥</span><em>已生成</em></div></div></div>
+      </div>
+    </section>
+
+    <section class="mock-screen teams">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Squad</span></div></div><div class="nav"><div>俱乐部</div><div>招募</div><div>选手</div><div class="active">队伍</div><div>训练</div><div>赛事</div><div>展示</div></div><div class="wallet"><div class="resource"><b>1 / 2</b><span>队伍槽</span></div><div class="resource"><b>4 / 4</b><span>一队</span></div><div class="resource"><b>0 / 4</b><span>二队</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-columns:350px 1fr; grid-template-rows:118px 1fr 58px;">
+        <div class="hero" style="grid-column:1 / 3;"><div><div class="kicker">Squad Builder</div><h2>队伍编成</h2><p>队伍槽位、首发四人、候选池分开呈现，不再混成一个长列表。</p></div><div class="status-card">满编状态<span class="value">一队 4/4</span></div></div>
+        <div class="panel"><div class="panel-title">队伍槽位 <span>评级解锁</span></div><div class="team-list"><div class="action"><b>一队</b><span>4/4，训练挂机，可参赛。</span></div><div class="action" style="border-color:rgba(135,202,228,.2);"><b>二队</b><span>评级 C，升级后开放候选编组。</span></div><div class="metric"><b>容量规则</b><span>评级越高，可管理队伍越多。</span></div></div><div class="dense-list"><div class="dense-row"><b>一队</b><span>战力 76，默契 64，体能 91</span><em>可赛</em></div><div class="dense-row"><b>二队</b><span>缺 2 人，建议先招支援</span><em>待建</em></div></div></div>
+        <div class="panel strong"><div class="panel-title">编成工作台 <span>首发四人 / 候选池 / 最近动态</span></div><div class="detail-grid"><div class="mini-stat">Ryan<span>突击</span></div><div class="mini-stat">Luca<span>狙击</span></div><div class="mini-stat">Mina<span>指挥</span></div><div class="mini-stat">Diego<span>支援</span></div></div><div class="player-list" style="margin-top:10px;"><div class="card"><div class="avatar"></div><div><h3>Nova</h3><span>候选指挥，未入队</span></div></div><div class="card"><div class="avatar"></div><div><h3>Echo</h3><span>候选支援，适合二队</span></div></div></div><div class="tag-grid"><div class="tag">突击齐</div><div class="tag">狙击齐</div><div class="tag">指挥齐</div><div class="tag">支援齐</div></div><div class="action-row" style="margin-top:9px;"><div class="button secondary">清空队伍</div><div class="button secondary">自动补满</div><div class="button">参加大型赛</div></div></div>
+      </div>
+    </section>
+
+    <section class="mock-screen training">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Training Base</span></div></div><div class="nav"><div>俱乐部</div><div>招募</div><div>选手</div><div>队伍</div><div class="active">训练</div><div>赛事</div><div>展示</div></div><div class="wallet"><div class="resource"><b>12</b><span>训练点</span></div><div class="resource"><b>30</b><span>数据</span></div><div class="resource"><b>3</b><span>试训券</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-columns:390px 1fr; grid-template-rows:118px 1fr 58px;">
+        <div class="hero" style="grid-column:1 / 3;"><div><div class="kicker">Training Matrix</div><h2>训练基地</h2><p>左侧锁定训练对象，右侧用设施矩阵选择成长方向，减少误点。</p></div><div class="status-card">推荐补强<span class="value">地图判断</span></div></div>
+        <div class="panel strong"><div class="panel-title">训练对象 <span>先确认人</span></div><div class="card" style="grid-template-columns:70px 1fr;"><div class="avatar" style="width:70px;height:70px;"></div><div><h3>Ryan <span class="rare">[稀有]</span></h3><span>当前方向：枪法，下一步建议地图。</span><div class="bar"><i style="width:70%"></i></div></div></div><div class="detail-grid"><div class="mini-stat">82<span>突击</span></div><div class="mini-stat">70<span>枪法</span></div><div class="mini-stat">55<span>地图</span></div><div class="mini-stat">41<span>经验</span></div></div><div class="dense-list"><div class="dense-row"><b>消耗</b><span>训练点 -3 / 数据 -5</span><em>可用</em></div><div class="dense-row"><b>预测</b><span>地图 +6，下一场转移失误降低</span><em>推荐</em></div><div class="dense-row"><b>联动</b><span>Mina 指挥加成可同步提升</span><em>+2%</em></div></div><div class="button" style="width:100%; margin-top:9px;">执行训练</div></div>
+        <div class="panel"><div class="panel-title">设施矩阵 <span>按战报短板选择</span></div><div class="facility-grid"><div class="facility"><div class="glyph">⌖</div><b>枪法训练</b><span>提升中距离交火稳定度</span></div><div class="facility"><div class="glyph">▰</div><b>武器训练</b><span>修正当前武器适配</span></div><div class="facility"><div class="glyph">↗</div><b>定位训练</b><span>强化突击/狙击职责</span></div><div class="facility"><div class="glyph">◇</div><b>地图训练</b><span>提升转移路线判断</span></div><div class="facility"><div class="glyph">♟</div><b>战术复盘</b><span>提升团队执行</span></div><div class="facility"><div class="glyph">◎</div><b>团队默契</b><span>降低补位失误</span></div><div class="facility"><div class="glyph">❤</div><b>体能恢复</b><span>避免后期决赛圈掉速</span></div><div class="facility"><div class="glyph">◌</div><b>心态训练</b><span>提升压力局稳定性</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="mock-screen tournament">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Tournament</span></div></div><div class="nav"><div>俱乐部</div><div>招募</div><div>选手</div><div>队伍</div><div>训练</div><div class="active">赛事</div><div>展示</div></div><div class="wallet"><div class="resource"><b>S1</b><span>赛季</span></div><div class="resource"><b>16</b><span>队伍</span></div><div class="resource"><b>87s</b><span>开放</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-columns:760px 1fr; grid-template-rows:118px 1fr 58px;">
+        <div class="hero" style="grid-column:1 / 3;"><div><div class="kicker">Bermuda Major</div><h2>大型比赛配置</h2><p>赛前作战台承载情报、战术和定位；参赛队伍独立确认，减少配置流程混乱。</p></div><div class="status-card">赛事状态<span class="value">可确认参赛</span></div></div>
+        <div class="panel strong"><div class="panel-title">赛前作战台 <span>情报 / 战术 / 定位</span></div><div class="two-col" style="grid-template-columns:300px 1fr;"><div class="panel"><div class="panel-title">对手情报</div><b style="color:var(--gold);font-size:22px;">S1 / 16队 / 老牌均衡队</b><p style="color:var(--muted);line-height:1.45;">会暴露第一处弱势阶段，建议稳定运营、均衡装备、稳圈边。</p><div class="dense-list"><div class="dense-row"><b>强项</b><span>后期枪线稳定</span><em>避开</em></div><div class="dense-row"><b>弱点</b><span>第一圈转移慢</span><em>可抓</em></div></div></div><div class="panel"><div class="panel-title">战术方案</div><div class="action-row"><div class="button">均衡推进</div><div class="button secondary">稳健远程</div><div class="button secondary">激进近战</div></div><div class="detail-grid"><div class="mini-stat">追空投<span>风险高</span></div><div class="mini-stat">稳圈边<span>推荐</span></div><div class="mini-stat">抓独狼<span>收益中</span></div><div class="mini-stat">保排名<span>稳妥</span></div></div><div class="tag-grid"><div class="tag">落点 B</div><div class="tag">转移早</div><div class="tag">圈边</div><div class="tag">保前10</div></div></div></div><div class="detail-grid" style="margin-top:10px;"><div class="mini-stat">Ryan<span>突击</span></div><div class="mini-stat">Luca<span>狙击</span></div><div class="mini-stat">Mina<span>指挥</span></div><div class="mini-stat">Diego<span>支援</span></div></div></div>
+        <div class="panel"><div class="panel-title">参赛队伍 <span>确认前最后检查</span></div><div class="action"><b>一队 / 4人</b><span>定位齐全，训练挂机完成。</span></div><div class="metric" style="margin-top:10px;"><b>预计结果</b><span>排名 8-12，若地图判断提升可进前 6。</span></div><div class="dense-list"><div class="dense-row"><b>体能</b><span>平均 91%，可连续参赛</span><em>通过</em></div><div class="dense-row"><b>默契</b><span>64，团战波动中等</span><em>注意</em></div></div><div class="button" style="width:100%;margin-top:10px;">确认参赛</div></div>
+      </div>
+    </section>
+
+    <section class="mock-screen realtime">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Realtime Battle</span></div></div><div class="nav"><div>俱乐部</div><div>招募</div><div>选手</div><div>队伍</div><div>训练</div><div class="active">赛事</div><div>展示</div></div><div class="wallet"><div class="resource"><b>#7</b><span>当前排名</span></div><div class="resource"><b>12:40</b><span>局内时间</span></div><div class="resource"><b>61%</b><span>存活率</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-columns:1fr 350px; grid-template-rows:118px 1fr 58px;">
+        <div class="hero" style="grid-column:1 / 3;"><div><div class="kicker">Live Ops</div><h2>实时战场</h2><p>地图作为主视觉，右侧只保留当前圈、队伍状态和关键事件，避免战斗信息被列表淹没。</p></div><div class="status-card">下一圈刷新<span class="value">42 秒</span></div></div>
+        <div class="panel strong"><div class="panel-title">战场地图 <span>队伍位置 / 安全区 / 风险点</span></div><div class="map"><div class="zone"></div><div class="pin" style="left:410px;top:150px;"></div><div class="pin" style="left:458px;top:188px;background:var(--green);"></div><div class="pin" style="left:620px;top:92px;background:var(--gold);"></div></div><div class="tag-grid"><div class="tag">北岸高点</div><div class="tag">圈边可进</div><div class="tag">补给充足</div><div class="tag">敌队 3 支</div></div></div>
+        <div class="panel"><div class="panel-title">局内信息 <span>实时判读</span></div><div class="metric-grid" style="grid-template-columns:1fr 1fr;"><div class="metric"><b>一队</b><span>4/4 存活</span></div><div class="metric"><b>圈边</b><span>风险中</span></div><div class="metric"><b>补给</b><span>充足</span></div><div class="metric"><b>击倒</b><span>2</span></div></div><div class="dense-list"><div class="dense-row"><b>建议</b><span>先稳圈边，再抓独狼</span><em>执行</em></div><div class="dense-row"><b>风险</b><span>南侧枪线暴露，避免拉太深</span><em>中</em></div></div><div class="context-actions three"><div class="button secondary">激进推进</div><div class="button">稳圈边</div><div class="button secondary">保排名</div></div><div class="timeline" style="margin-top:9px;"><div class="event"><strong>08:20</strong><span>Ryan 抢到高点视野</span><em>+12</em></div><div class="event"><strong>10:45</strong><span>Mina 指挥转移到圈边</span><em>稳定</em></div><div class="event"><strong>12:30</strong><span>Luca 击倒独狼</span><em>+18</em></div></div><div class="context-actions"><div class="button secondary">暂停复盘</div><div class="button">生成战报</div></div></div>
+      </div>
+    </section>
+
+    <section class="mock-screen report">
+      <div class="topbar"><div class="brand"><div class="crest">B</div><div><h1>Booyah Academy</h1><span>Report & Share</span></div></div><div class="nav"><div>俱乐部</div><div>招募</div><div>选手</div><div>队伍</div><div>训练</div><div>赛事</div><div class="active">展示</div></div><div class="wallet"><div class="resource"><b>#6</b><span>最终排名</span></div><div class="resource"><b>+240</b><span>粉丝</span></div><div class="resource"><b>+120</b><span>声望</span></div></div></div>
+      <div class="main" style="left:28px; grid-template-rows:118px 1fr 58px;">
+        <div class="hero"><div><div class="kicker">Battle Report</div><h2>战报与分享</h2><p>战报页需要像赛后复盘，不是流水账；分享卡独立成视觉资产。</p></div><div class="rank-card"><b>#6</b><span>本场排名 / 队伍评级提升中</span></div></div>
+        <div class="report-grid"><div class="panel"><div class="panel-title">关键结论 <span>给玩家下一步</span></div><div class="action"><b>表现亮点</b><span>中期转移正确，Luca 高点架枪创造击倒。</span></div><div class="action" style="margin-top:8px;"><b>待补短板</b><span>第一圈地图判断偏慢，建议训练地图。</span></div><div class="dense-list"><div class="dense-row"><b>收益</b><span>粉丝 +240，声望 +120</span><em>已入账</em></div><div class="dense-row"><b>下步</b><span>训练地图后再打一场大型赛</span><em>推荐</em></div><div class="dense-row"><b>分享</b><span>第 6 名战报可发布社媒</span><em>可发</em></div></div><div class="context-actions"><div class="button secondary">训练地图</div><div class="button secondary">调整战术</div></div></div><div class="panel strong"><div class="panel-title">比赛时间线 <span>可复盘事件</span></div><div class="timeline"><div class="event"><strong>02:10</strong><span>落点偏保守，资源获取稳定</span><em>普通</em></div><div class="event"><strong>08:20</strong><span>抢占高点，击倒 1 人</span><em>亮点</em></div><div class="event"><strong>12:40</strong><span>圈边转移慢，丢失最佳位置</span><em>短板</em></div><div class="event"><strong>16:30</strong><span>决赛圈保排名，最终第 6</span><em>稳定</em></div></div><div class="tag-grid"><div class="tag">击倒 2</div><div class="tag">存活 16m</div><div class="tag">资源 B</div><div class="tag">转移 C</div></div></div><div class="panel"><div class="panel-title">分享卡预览 <span>社媒图</span></div><div class="rank-card" style="min-height:218px;display:grid;place-items:center;"><div><b>#6</b><h3>Booyah Academy</h3><span>稳圈边战术奏效</span></div></div><div class="dense-list"><div class="dense-row"><b>标题</b><span>第 6 名，战术复盘</span><em>热度中</em></div><div class="dense-row"><b>素材</b><span>战场图 + 队徽 + MVP</span><em>齐</em></div></div><div class="context-actions"><div class="button">分享战报</div><div class="button secondary">保存截图</div></div></div></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || "");
+      var id = params.get("screen") || (window.location.hash ? window.location.hash.slice(1) : "");
+      if (!id || id === "all") {
+        return;
+      }
+
+      var target = document.getElementById(id);
+      if (!target) {
+        return;
+      }
+
+      document.body.classList.add("single");
+      target.classList.add("active-shot");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+﻿{
+    "success":  true,
+    "files":  [
+                  {
+                      "filename":  "generated_image_20260519_165222_438_1.png",
+                      "url":  "/resources/output/2026/05/19/image_20260519_165126/generated_image_20260519_165222_438_1.png",
+                      "mime_type":  "image/png"
+                  }
+              ],
+    "session_id":  "image_20260519_165126",
+    "cost":  null,
+    "prompt_tokens":  131,
+    "completion_tokens":  1120,
+    "total_tokens":  1551,
+    "gen_params":  {
+                       "gemini_key_type":  "Other",
+                       "prompt":  "Premium vertical game collaboration poster for a crossover between Free Fire and MapleStory: a tactical survival squad in stylish combat gear steps through a glowing portal into a bright fantasy side-scrolling island world. The scene combines battle royale intensity with whimsical adventure charm: floating platforms, giant mushrooms, maple leaves drifting through the air, treasure chests, cute monsters, and magical battle effects. Place the sharp central heroes in the foreground with dramatic depth, cinematic lighting, energetic action poses, and richly detailed environments. Use vibrant colors, polished game marketing key art quality, high contrast, dynamic composition, and a clean premium poster layout. No text, no logos, no watermark.",
+                       "prompt_enhancement":  "image_prompt_analysis",
+                       "prompt_analysis_intent":  "text_to_image",
+                       "image_relevance":  "none",
+                       "prompt_analysis_summary":  "Direct text-to-image generation request with no attached images; preserve crossover/game-poster intent and explicit no-text constraints.",
+                       "resolution":  "2K",
+                       "aspect_ratio":  "3:4"
+                   },
+    "effective_prompt":  "Premium vertical game collaboration poster for a crossover between Free Fire and MapleStory: a tactical survival squad in stylish combat gear steps through a glowing portal into a bright fantasy side-scrolling island world. The scene combines battle royale intensity with whimsical adventure charm: floating platforms, giant mushrooms, maple leaves drifting through the air, treasure chests, cute monsters, and magical battle effects. Place the sharp central heroes in the foreground with dramatic depth, cinematic lighting, energetic action poses, and richly detailed environments. Use vibrant colors, polished game marketing key art quality, high contrast, dynamic composition, and a clean premium poster layout. No text, no logos, no watermark.",
+    "prompt_enhancement":  "image_prompt_analysis",
+    "image_relevance":  "none",
+    "use_input_images":  false,
+    "babylon_prompts":  [
+                            "Premium vertical game collaboration poster: Free Fire meets MapleStory adventure island. A tactical survival squad in stylish combat outfits arrives through a glowing portal into a bright fantasy side-scrolling island world with floating platforms, giant mushrooms, maple leaves, treasure chests, cute monsters, and magical battle effects. Blend battle royale action with whimsical MapleStory-like adventure charm. Cinematic key visual, colorful, energetic, polished game marketing art, sharp central heroes, dramatic depth, rich details, no text, no logos, no watermark."
+                        ],
+    "message_id":  679364,
+    "request_message_id":  679338,
+    "latency_ms":  55638,
+    "backend":  "gemini",
+    "task_type":  "image",
+    "artifacts":  [
+                      {
+                          "url":  "/resources/output/2026/05/19/image_20260519_165126/generated_image_20260519_165222_438_1.png",
+                          "mime_type":  "image/png",
+                          "filename":  "generated_image_20260519_165222_438_1.png"
+                      }
+                  ]
+}
